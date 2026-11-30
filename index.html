@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Порядочный: консультация и адрес</title>
+  <meta name="description" content="[Короткое описание в одну строку]">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <!-- ВРЕМЕННО: круг с буквой вместо логотипа.
+           Когда будет логотип, замени эту строку на:
+           <img class="hero__photo" src="images/logo.webp" alt="Логотип Порядочный" width="160" height="160"> -->
+      <div class="hero__photo hero__photo--placeholder">П</div>
+
+      <p class="hero__label">[СФЕРА / ДЕВИЗ КАПСОМ]</p>
+      <h1>Порядочный</h1>
+      <p class="hero__text">
+        [Одно предложение: чем вы помогаете и кому.]
+      </p>
+
+      <a class="btn btn--primary" href="https://t.me/poryadochniy_magazin"
+         target="_blank" rel="noopener">💬 Получить консультацию</a>
+      <a class="btn btn--ghost" href="https://t.me/Poryadchniymagazin"
+         target="_blank" rel="noopener">📢 Наш Telegram-канал</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="reveal">Почему мы</h2>
+
+        <article class="card reveal">
+          <h3>[Преимущество 1]</h3>
+          <p>[Короткое пояснение в 1–2 строки.]</p>
+        </article>
+        <article class="card reveal">
+          <h3>[Преимущество 2]</h3>
+          <p>[Короткое пояснение в 1–2 строки.]</p>
+        </article>
+        <article class="card reveal">
+          <h3>[Преимущество 3]</h3>
+          <p>[Короткое пояснение в 1–2 строки.]</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="reveal">Наш филиал</h2>
+        <p class="address reveal">📍 [Город, улица, дом, ориентир]</p>
+
+        <!-- Одна строка, потому что график одинаковый каждый день -->
+        <ul class="hours reveal">
+          <li><span>Ежедневно</span><span>10:00 – 20:00</span></li>
+        </ul>
+
+        <!-- Показываем филиал на карте, дальше посетитель сам строит маршрут или вызывает такси -->
+<a class="btn btn--primary reveal"
+   href="https://yandex.ru/maps/?pt=69.295499,41.290918&z=17&l=map"
+   target="_blank" rel="noopener">📍 Показать на карте</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© Порядочный</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
