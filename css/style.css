@@ -159,6 +159,8 @@ body {
 }
 .links .btn:nth-child(2)::after { animation-delay: 0.4s; }
 .links .btn:nth-child(3)::after { animation-delay: 0.8s; }
+.links .btn:nth-child(4)::after { animation-delay: 1.2s; }
+.links .btn:nth-child(5)::after { animation-delay: 1.6s; }
 
 /* ===== 6. НИЗ: разделитель и адрес ===== */
 .divider {
