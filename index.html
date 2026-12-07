@@ -74,16 +74,19 @@
           <span class="btn__text">Наш Telegram-канал</span>
         </a>
 
-        <!-- Точка филиала в Яндекс Картах: оттуда маршрут или такси -->
+        <!-- Ссылка Яндекс Go: сразу открывает приложение с маршрутом до филиала.
+             end-lat / end-lon: точка назначения (ТРЦ «Альфраганус»).
+             appmetrica_tracking_id: если приложения нет, человек попадёт в магазин приложений.
+             ref: имя источника, по нему видно, что заказ пришёл с нашей страницы -->
         <a class="btn btn--ghost reveal"
-           href="https://yandex.ru/maps/?pt=69.295499,41.290918&z=17&l=map"
+           href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
            target="_blank" rel="noopener">
           <!-- Иконка: метка на карте -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
                   fill="currentColor"/>
           </svg>
-          <span class="btn__text">Показать на карте</span>
+          <span class="btn__text">Как доехать</span>
         </a>
 
         <!-- tel: открывает звонилку на телефоне. В href номер без пробелов, в тексте с пробелами для читаемости -->
