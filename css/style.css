@@ -1,15 +1,17 @@
 /* ===== 1. ПЕРЕМЕННЫЕ: все цвета и шрифты бренда только здесь ===== */
 :root {
-  --color-bg: #0f172a;          /* основной фон */
-  --color-bg-alt: #162036;      /* фон чередующихся секций */
-  --color-text: #f8fafc;        /* основной текст */
-  --color-muted: #94a3b8;       /* приглушённый текст */
-  --color-accent: #38bdf8;      /* акцент (кнопки, рамки) */
-  --color-accent-2: #818cf8;    /* второй цвет для градиента */
-  --color-on-accent: #0f172a;   /* текст на акцентных кнопках */
-  --radius: 16px;
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --color-bg: #FAF4EE;          /* тёплый кремовый фон, как на макете */
+  --color-red: #A51C24;         /* фирменный красный из логотипа */
+  --color-red-light: #C8202B;   /* верх градиента главной кнопки */
+  --color-red-dark: #8E0E16;    /* низ градиента главной кнопки */
+  --color-gold: #D4A537;        /* золото звёзд и гирлянды */
+  --color-text: #4A4A4A;        /* мелкий текст внизу */
+  --radius: 22px;
+  --font: "PT Serif", Georgia, serif;
+
+  /* Ширина «экрана»: на телефоне это вся ширина, на компьютере не больше 480px.
+     От неё считаем размеры декора и отступы, чтобы всё масштабировалось вместе */
+  --w: min(100vw, 480px);
 }
 
 /* ===== 2. БАЗА ===== */
@@ -19,146 +21,244 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 18px;      /* крупный текст читается на телефоне без зума */
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-/* Центральная колонка, как на примере из скриншота */
-.container {
-  max-width: 520px;
+/* Прячет элемент с экрана, но оставляет его для скринридеров и поисковиков */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== 3. «ЭКРАН» И ДЕКОР ===== */
+.page {
+  position: relative;          /* декор и снег позиционируются относительно .page */
+  max-width: 480px;
   margin: 0 auto;
-  padding: 0 20px;
+  min-height: 100vh;           /* запасной вариант для старых браузеров */
+  min-height: 100dvh;          /* учитывает панели встроенного браузера Instagram */
+  overflow: hidden;            /* снег и декор не создают горизонтальный скролл */
+  /* лёгкое тёплое свечение в центре, как на макете */
+  background: radial-gradient(ellipse at 50% 45%, #FFFDFB 0%, var(--color-bg) 70%);
 }
 
-/* ===== 3. HERO ===== */
-.hero {
-  padding: 56px 0 48px;
+/* Общие правила для картинок-украшений */
+.decor {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;        /* клики проходят «сквозь» декор к кнопкам */
+  user-select: none;
+  z-index: 0;
+}
+.decor--top {
+  top: 0;
+  transform-origin: 50% 0;     /* качаемся вокруг верхнего края, как ветки на ветру */
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.decor--bottom { bottom: 0; }
+
+/* ===== 4. КОНТЕНТ ===== */
+.content {
+  position: relative;
+  z-index: 2;                  /* контент выше декора и снега */
+  /* сверху место под ветки, снизу под подарки: обе величины считаем от ширины */
+  padding: calc(var(--w) * 0.16) 24px calc(var(--w) * 0.3);
   text-align: center;
-  /* свечение сверху + основной фон */
-  background:
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.25), transparent 60%),
-    var(--color-bg);
 }
 
-.hero__photo {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;          /* квадрат становится кругом */
-  object-fit: cover;           /* фото не растягивается */
-  border: 3px solid var(--color-accent);
-  box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.15),
-              0 0 40px rgba(56, 189, 248, 0.35);
-  animation: float 6s ease-in-out infinite;
+.logo-wrap { margin: 0 auto 32px; }
+
+.logo {
+  display: block;
+  width: 82%;
+  height: auto;                /* сохраняем пропорции картинки */
+  margin: 0 auto;              /* фон у logo.webp прозрачный, поэтому он ложится на крем без «белой плашки» */
+  /* мягкая тёплая тень под логотипом */
+  filter: drop-shadow(0 12px 18px rgba(165, 28, 36, 0.12));
+  animation: float 6s ease-in-out infinite;   /* логотип плавно парит */
 }
 
-.hero__label {
-  margin: 20px 0 0;
-  letter-spacing: 0.15em;
-  font-size: 0.85rem;
-  color: var(--color-accent);
+/* ===== 5. КНОПКИ ===== */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                   /* расстояние между кнопками */
 }
 
-.hero h1 {
-  font-family: var(--font-heading);
-  /* clamp(мин, гибкий, макс): заголовок подстраивается под экран */
-  font-size: clamp(2rem, 8vw, 2.6rem);
-  line-height: 1.15;
-  margin: 8px 0 12px;
-}
-
-.hero__text {
-  color: var(--color-muted);
-  margin: 0 0 28px;
-}
-
-/* ===== 4. КНОПКИ ===== */
 .btn {
   position: relative;
   overflow: hidden;            /* чтобы блик не вылезал за кнопку */
-  display: block;
-  padding: 18px 20px;          /* высота кнопки ≥ 48px: удобно нажимать */
-  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 56px 1fr;  /* слева иконка, справа текст */
+  align-items: center;
+  min-height: 62px;            /* больше 48px: удобно попасть пальцем */
+  padding: 10px 16px 10px 8px;
   border-radius: var(--radius);
-  text-align: center;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent; /* убираем серую вспышку при тапе в iOS */
   transition: transform 0.2s;
 }
 .btn:active { transform: scale(0.97); } /* «проваливается» при нажатии */
 
+.btn__icon {
+  width: 28px;
+  height: 28px;
+  justify-self: center;        /* иконка по центру своей колонки */
+}
+
+/* Вертикальная черта между иконкой и текстом */
+.btn__text {
+  padding-left: 16px;
+  border-left: 2px solid currentColor;
+  line-height: 1.6;
+}
+
 .btn--primary {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-  color: var(--color-on-accent);
-  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(180deg, var(--color-red-light), var(--color-red-dark));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(142, 14, 22, 0.35);
+  animation: glow 2.8s ease-in-out infinite;  /* главная кнопка «дышит» светом */
 }
 
 .btn--ghost {
-  border: 1.5px solid var(--color-accent);
-  color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--color-red);
+  color: var(--color-red);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* Блик, пробегающий по главной кнопке */
-.btn--primary::after {
+/* Черта на белых кнопках чуть мягче, чем текст */
+.btn--ghost .btn__text { border-left-color: rgba(165, 28, 36, 0.6); }
+
+/* Блик, пробегающий по кнопкам */
+.btn::after {
   content: "";
   position: absolute;
   top: 0;
   left: -60%;
   width: 40%;
   height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   transform: skewX(-20deg);
   animation: shine 3.5s infinite;
+  pointer-events: none;
 }
-
-/* ===== 5. СЕКЦИИ И КАРТОЧКИ ===== */
-.section { padding: 48px 0; }
-.section--alt { background: var(--color-bg-alt); } /* чередование оттенков */
-
-.section h2 {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  text-align: center;
-  margin: 0 0 24px;
+/* На белых кнопках блик золотистый и идёт позже: получается «волна» сверху вниз */
+.btn--ghost::after {
+  background: linear-gradient(120deg, transparent, rgba(212, 165, 55, 0.25), transparent);
 }
+.links .btn:nth-child(2)::after { animation-delay: 0.4s; }
+.links .btn:nth-child(3)::after { animation-delay: 0.8s; }
 
-.card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 14px;
-}
-.card h3 { margin: 0 0 6px; font-size: 1.1rem; }
-.card p  { margin: 0; color: var(--color-muted); }
-
-/* ===== 6. ФИЛИАЛ ===== */
-.address { text-align: center; font-size: 1.15rem; margin: 0 0 8px; }
-
-.hours { list-style: none; padding: 0; margin: 16px 0 24px; }
-.hours li {
+/* ===== 6. НИЗ: разделитель и адрес ===== */
+.divider {
   display: flex;
-  justify-content: space-between;  /* день слева, время справа */
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: center;
+  gap: 14px;
+  margin: 32px 8px 8px;
+  color: var(--color-gold);
+  font-size: 1.3rem;
+}
+/* Две линии по бокам от звезды */
+/* Звезда мерцает */
+.divider { text-shadow: 0 0 10px rgba(212, 165, 55, 0.6); }
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;                     /* линии делят свободное место поровну */
+  height: 1px;
+  background: rgba(74, 74, 74, 0.35);
 }
 
-.footer {
-  padding: 28px 0;
-  text-align: center;
-  color: var(--color-muted);
-  font-size: 0.9rem;
+.divider__star {
+  display: inline-block;       /* transform работает только у блочных/inline-block элементов */
+  animation: twinkle 2.4s ease-in-out infinite;
 }
 
-/* ===== 7. АНИМАЦИИ ===== */
+.info {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.nowrap { white-space: nowrap; } /* запрещаем перенос внутри фразы */
+
+/* ===== 7. СНЕГ ===== */
+.snow {
+  position: absolute;
+  inset: 0;                    /* растягиваем на всю .page */
+  pointer-events: none;
+  z-index: 1;
+}
+/* Снежинка из двух частей: внешняя падает вниз, внутренняя качается влево-вправо.
+   Так две анимации transform не перебивают друг друга */
+.snowflake {
+  position: absolute;
+  top: -12px;
+  animation: fall linear infinite;
+}
+.snowflake__dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  /* на светлом фоне белой снежинке нужна тень, иначе её не видно */
+  box-shadow: 0 0 4px rgba(190, 160, 120, 0.6);
+  animation: swing ease-in-out infinite alternate;
+}
+/* Часть снежинок размыта: кажется, что они ближе к камере. Это даёт глубину */
+.snowflake--near .snowflake__dot { filter: blur(1.2px); }
+
+/* Золотые искры, которые вспыхивают в случайных местах */
+.sparkle {
+  position: absolute;
+  color: var(--color-gold);
+  text-shadow: 0 0 8px rgba(212, 165, 55, 0.8);
+  opacity: 0;
+  animation: sparkle ease-in-out infinite;
+}
+
+/* ===== 8. АНИМАЦИИ ===== */
+@keyframes shine {
+  0%, 60% { left: -60%; }
+  100%    { left: 130%; }
+}
+@keyframes fall {
+  /* --drift задаёт main.js: каждая снежинка сносится вбок по-своему */
+  to { transform: translate(var(--drift, 20px), 105dvh); }
+}
+@keyframes swing {
+  from { transform: translateX(-6px); }
+  to   { transform: translateX(6px); }
+}
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-8px); }
 }
-@keyframes shine {
-  0%, 60% { left: -60%; }
-  100%    { left: 130%; }
+@keyframes sway {
+  from { transform: rotate(-0.6deg) scale(1.02); }
+  to   { transform: rotate(0.6deg) scale(1.02); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 10px 24px rgba(142, 14, 22, 0.35); }
+  50%      { box-shadow: 0 10px 34px rgba(200, 32, 43, 0.55), 0 0 0 4px rgba(212, 165, 55, 0.18); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50%      { transform: scale(1.3) rotate(20deg); opacity: 0.7; }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); }
+  50%      { opacity: 1; transform: scale(1) rotate(45deg); }
 }
 
 /* Появление блоков: класс "js" добавляет main.js.
@@ -177,16 +277,26 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .snow { display: none; }
 }
 
-/* Временная заглушка вместо логотипа */
-.hero__photo--placeholder {
-  display: flex;               /* центрируем букву внутри круга */
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;              /* div не центрируется сам, в отличие от img */
-  font-family: var(--font-heading);
-  font-size: 4rem;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-  color: var(--color-on-accent);
+/* ===== 9. КОМПЬЮТЕР: экран шире 768px ===== */
+/* На телефоне правила выше не меняются. На компьютере страница становится
+   «карточкой» посередине, а по бокам широкий новогодний фон.
+   Если картинки bg-desktop.webp ещё нет, браузер просто покажет цвет фона */
+@media (min-width: 768px) {
+  body {
+    background:
+      url("../images/bg-desktop.webp") center / cover no-repeat fixed,
+      radial-gradient(circle at 15% 20%, rgba(200, 32, 43, 0.12), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212, 165, 55, 0.18), transparent 40%),
+      var(--color-bg);
+    padding: 24px 0;
+  }
+  .page {
+    min-height: calc(100dvh - 48px); /* карточка на всю высоту минус отступы */
+    border-radius: 32px;
+    box-shadow: 0 30px 80px rgba(74, 20, 20, 0.25);
+  }
 }
+

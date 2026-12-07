@@ -2,81 +2,86 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Порядочный: консультация и адрес</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Порядочный: консультация, канал и адрес</title>
   <meta name="description" content="[Короткое описание в одну строку]">
+  <!-- Цвет верхней панели браузера на телефоне -->
+  <meta name="theme-color" content="#FAF4EE">
 
+  <!-- PT Serif: шрифт с засечками и хорошей кириллицей, как на макете -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="hero">
-    <div class="container">
-      <!-- ВРЕМЕННО: круг с буквой вместо логотипа.
-           Когда будет логотип, замени эту строку на:
-           <img class="hero__photo" src="images/logo.webp" alt="Логотип Порядочный" width="160" height="160"> -->
-      <div class="hero__photo hero__photo--placeholder">П</div>
+  <!-- .page: «экран телефона» шириной до 480px, внутри него весь декор -->
+  <div class="page">
 
-      <p class="hero__label">[СФЕРА / ДЕВИЗ КАПСОМ]</p>
-      <h1>Порядочный</h1>
-      <p class="hero__text">
-        [Одно предложение: чем вы помогаете и кому.]
-      </p>
+    <!-- Декор: ветки и шары сверху, подарки снизу.
+         alt="" говорит скринридеру: это украшение, читать не нужно -->
+    <img class="decor decor--top" src="images/decor-top.webp" alt="">
+    <img class="decor decor--bottom" src="images/decor-bottom.webp" alt="">
 
-      <a class="btn btn--primary" href="https://t.me/poryadochniy_magazin"
-         target="_blank" rel="noopener">💬 Получить консультацию</a>
-      <a class="btn btn--ghost" href="https://t.me/Poryadchniymagazin"
-         target="_blank" rel="noopener">📢 Наш Telegram-канал</a>
-    </div>
-  </header>
+    <!-- Сюда main.js добавит снежинки и золотые искры -->
+    <div class="snow" aria-hidden="true"></div>
 
-  <main>
-    <section class="section">
-      <div class="container">
-        <h2 class="reveal">Почему мы</h2>
-
-        <article class="card reveal">
-          <h3>[Преимущество 1]</h3>
-          <p>[Короткое пояснение в 1–2 строки.]</p>
-        </article>
-        <article class="card reveal">
-          <h3>[Преимущество 2]</h3>
-          <p>[Короткое пояснение в 1–2 строки.]</p>
-        </article>
-        <article class="card reveal">
-          <h3>[Преимущество 3]</h3>
-          <p>[Короткое пояснение в 1–2 строки.]</p>
-        </article>
+    <main class="content">
+      <!-- Название уже нарисовано на логотипе, поэтому h1 спрятан визуально,
+           но остаётся для поисковиков и скринридеров -->
+      <h1 class="visually-hidden">Порядочный</h1>
+      <!-- Обёртка нужна, чтобы две анимации не спорили за transform:
+           .reveal двигает обёртку при появлении, а сам логотип плавно парит -->
+      <div class="logo-wrap reveal">
+        <img class="logo" src="images/logo.webp" alt="Порядочный" width="900" height="696">
       </div>
-    </section>
 
-    <section class="section section--alt">
-      <div class="container">
-        <h2 class="reveal">Наш филиал</h2>
-        <p class="address reveal">📍 [Город, улица, дом, ориентир]</p>
+      <!-- Блок ссылок -->
+      <nav class="links" aria-label="Ссылки">
+        <a class="btn btn--primary reveal" href="https://t.me/poryadochniy_magazin"
+           target="_blank" rel="noopener">
+          <!-- Иконка: облачко чата -->
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.9L4 21l4.6-2.3c1.1.3 2.2.4 3.4.4 5.5 0 10-3.6 10-8S17.5 3 12 3Z"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="8" cy="11" r="1.2" fill="currentColor"/>
+            <circle cx="12" cy="11" r="1.2" fill="currentColor"/>
+            <circle cx="16" cy="11" r="1.2" fill="currentColor"/>
+          </svg>
+          <span class="btn__text">Получить консультацию</span>
+        </a>
 
-        <!-- Одна строка, потому что график одинаковый каждый день -->
-        <ul class="hours reveal">
-          <li><span>Ежедневно</span><span>10:00 – 20:00</span></li>
-        </ul>
+        <a class="btn btn--ghost reveal" href="https://t.me/Poryadchniymagazin"
+           target="_blank" rel="noopener">
+          <!-- Иконка: бумажный самолётик Telegram -->
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.8L23 4.9c.2-1-.6-1.8-1.5-1.4ZM9.6 14.3l8.6-7.6-6.9 8.9-.4 3.1-1.3-4.4Z"
+                  fill="currentColor"/>
+          </svg>
+          <span class="btn__text">Наш Telegram-канал</span>
+        </a>
 
-        <!-- Показываем филиал на карте, дальше посетитель сам строит маршрут или вызывает такси -->
-<a class="btn btn--primary reveal"
-   href="https://yandex.ru/maps/?pt=69.295499,41.290918&z=17&l=map"
-   target="_blank" rel="noopener">📍 Показать на карте</a>
-      </div>
-    </section>
-  </main>
+        <!-- Точка филиала в Яндекс Картах: оттуда маршрут или такси -->
+        <a class="btn btn--ghost reveal"
+           href="https://yandex.ru/maps/?pt=69.295499,41.290918&z=17&l=map"
+           target="_blank" rel="noopener">
+          <!-- Иконка: метка на карте -->
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                  fill="currentColor"/>
+          </svg>
+          <span class="btn__text">Показать на карте</span>
+        </a>
+      </nav>
 
-  <footer class="footer">
-    <div class="container">
-      <p>© Порядочный</p>
-    </div>
-  </footer>
+      <!-- Разделитель со звездой и строка с адресом и графиком -->
+      <div class="divider reveal" aria-hidden="true"><span class="divider__star">★</span></div>
+      <!-- nowrap: на узких экранах переносится целая фраза, а не «10:00–» отдельно от «20:00» -->
+      <p class="info reveal">ТРЦ «Альфраганус» · <span class="nowrap">ежедневно 10:00–20:00</span></p>
+    </main>
+  </div>
 
   <script src="js/main.js" defer></script>
 </body>
