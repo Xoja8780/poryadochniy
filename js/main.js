@@ -20,7 +20,24 @@ const observer = new IntersectionObserver(
 
 items.forEach((el) => observer.observe(el));
 
-// ===== 2. Снегопад =====
+// ===== 2. Кнопка такси на Android =====
+// Встроенный браузер Instagram на Android не умеет сам открывать приложение по обычной
+// https-ссылке и отправляет человека в Play Маркет. Поэтому на Android превращаем ссылку
+// в intent:// — это прямая команда системе Android: «открой эту ссылку в приложении
+// ru.yandex.taxi (Яндекс Go)». Если приложения нет, сработает browser_fallback_url.
+const taxiLink = document.querySelector("[data-taxi]");
+const isAndroid = /android/i.test(navigator.userAgent);
+
+if (taxiLink && isAndroid) {
+  const url = new URL(taxiLink.href); // разбираем ссылку на части: host, pathname, search
+  taxiLink.href =
+    `intent://${url.host}${url.pathname}${url.search}` +
+    "#Intent;scheme=https;package=ru.yandex.taxi;" +
+    `S.browser_fallback_url=${encodeURIComponent(url.href)};end`;
+  taxiLink.removeAttribute("target"); // intent открываем в той же вкладке, а не в новом окне
+}
+
+// ===== 3. Снегопад =====
 // Если человек отключил анимации в системе, снег не создаём совсем
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const snow = document.querySelector(".snow");
@@ -54,7 +71,7 @@ if (snow && !reduceMotion) {
     snow.appendChild(flake);
   }
 
-  // ===== 3. Золотые искры =====
+  // ===== 4. Золотые искры =====
   const SPARKLES = 12;
   for (let i = 0; i < SPARKLES; i++) {
     const sparkle = document.createElement("span");
