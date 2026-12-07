@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -40,7 +40,22 @@
 
       <!-- Блок ссылок -->
       <nav class="links" aria-label="Ссылки">
-        <a class="btn btn--primary reveal" href="https://t.me/poryadochniy_magazin"
+        <!-- Ссылка Яндекс Go: сразу открывает приложение с маршрутом до филиала.
+             end-lat / end-lon: точка назначения (ТРЦ «Альфраганус»).
+             appmetrica_tracking_id: если приложения нет, человек попадёт в магазин приложений.
+             ref: имя источника, по нему видно, что заказ пришёл с нашей страницы -->
+        <a class="btn btn--primary reveal" data-taxi
+           href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
+           target="_blank" rel="noopener">
+          <!-- Иконка: метка на карте -->
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                  fill="currentColor"/>
+          </svg>
+          <span class="btn__text">Показать на карте</span>
+        </a>
+
+        <a class="btn btn--ghost reveal" href="https://t.me/poryadochniy_magazin"
            target="_blank" rel="noopener">
           <!-- Иконка: облачко чата -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -53,15 +68,14 @@
           <span class="btn__text">Получить консультацию</span>
         </a>
 
-        <!-- Бот марафона -->
-        <a class="btn btn--ghost reveal" href="https://t.me/Poryadokyubot"
-           target="_blank" rel="noopener">
-          <!-- Иконка: кубок -->
+        <!-- tel: открывает звонилку на телефоне. В href номер без пробелов, в тексте с пробелами для читаемости -->
+        <a class="btn btn--ghost reveal" href="tel:+998771200770">
+          <!-- Иконка: телефонная трубка -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 13v4 M8 20h8 M9 17h6"
-                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"
+                  fill="currentColor"/>
           </svg>
-          <span class="btn__text">Марафон порядка</span>
+          <span class="btn__text">+998 77 120 07 70</span>
         </a>
 
         <a class="btn btn--ghost reveal" href="https://t.me/Poryadchniymagazin"
@@ -74,29 +88,15 @@
           <span class="btn__text">Наш Telegram-канал</span>
         </a>
 
-        <!-- Ссылка Яндекс Go: сразу открывает приложение с маршрутом до филиала.
-             end-lat / end-lon: точка назначения (ТРЦ «Альфраганус»).
-             appmetrica_tracking_id: если приложения нет, человек попадёт в магазин приложений.
-             ref: имя источника, по нему видно, что заказ пришёл с нашей страницы -->
-        <a class="btn btn--ghost reveal" data-taxi
-           href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
+        <!-- Бот марафона -->
+        <a class="btn btn--ghost reveal" href="https://t.me/Poryadokyubot"
            target="_blank" rel="noopener">
-          <!-- Иконка: метка на карте -->
+          <!-- Иконка: кубок -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
-                  fill="currentColor"/>
+            <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 13v4 M8 20h8 M9 17h6"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="btn__text">Показать на карте</span>
-        </a>
-
-        <!-- tel: открывает звонилку на телефоне. В href номер без пробелов, в тексте с пробелами для читаемости -->
-        <a class="btn btn--ghost reveal" href="tel:+998771200770">
-          <!-- Иконка: телефонная трубка -->
-          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"
-                  fill="currentColor"/>
-          </svg>
-          <span class="btn__text">+998 77 120 07 70</span>
+          <span class="btn__text">Марафон порядка</span>
         </a>
       </nav>
 
@@ -109,6 +109,6 @@
 
   <!-- ?v=номер: при каждом изменении JS/CSS увеличиваем его, чтобы браузер Instagram
        не брал старую версию файла из кэша -->
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>
