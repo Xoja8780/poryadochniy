@@ -20,7 +20,20 @@ const observer = new IntersectionObserver(
 
 items.forEach((el) => observer.observe(el));
 
-// ===== 2. Снегопад =====
+// ===== 2. Кнопка карты в Instagram на Android =====
+// Встроенный браузер Instagram на Android не открывает приложение Яндекс Go
+// и отправляет человека в Play Маркет. Поэтому только там ведём на веб-версию
+// Яндекс Карт с точкой филиала: в ней есть кнопки «Маршрут» и «Такси».
+// Везде остальном (iPhone, Chrome, Telegram) остаётся прямая ссылка на Яндекс Go.
+const taxiLink = document.querySelector("[data-taxi]");
+const ua = navigator.userAgent;
+const isInstagramAndroid = /Instagram/i.test(ua) && /Android/i.test(ua);
+
+if (taxiLink && isInstagramAndroid) {
+  taxiLink.href = "https://yandex.ru/maps/?pt=69.295499,41.290918&z=17&l=map";
+}
+
+// ===== 3. Снегопад =====
 // Если человек отключил анимации в системе, снег не создаём совсем
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const snow = document.querySelector(".snow");
@@ -54,7 +67,7 @@ if (snow && !reduceMotion) {
     snow.appendChild(flake);
   }
 
-  // ===== 3. Золотые искры =====
+  // ===== 4. Золотые искры =====
   const SPARKLES = 12;
   for (let i = 0; i < SPARKLES; i++) {
     const sparkle = document.createElement("span");
