@@ -44,7 +44,7 @@
              end-lat / end-lon: точка назначения (ТРЦ «Альфраганус»).
              appmetrica_tracking_id: если приложения нет, человек попадёт в магазин приложений.
              ref: имя источника, по нему видно, что заказ пришёл с нашей страницы -->
-        <a class="btn btn--primary reveal" data-taxi
+        <a class="btn btn--primary reveal" data-taxi data-goal="click_map"
            href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
            target="_blank" rel="noopener">
           <!-- Иконка: метка на карте -->
@@ -55,7 +55,7 @@
           <span class="btn__text">Показать на карте</span>
         </a>
 
-        <a class="btn btn--ghost reveal" href="https://t.me/poryadochniy_magazin"
+        <a class="btn btn--ghost reveal" data-goal="click_consult" href="https://t.me/poryadochniy_magazin"
            target="_blank" rel="noopener">
           <!-- Иконка: облачко чата -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -69,7 +69,7 @@
         </a>
 
         <!-- tel: открывает звонилку на телефоне. В href номер без пробелов, в тексте с пробелами для читаемости -->
-        <a class="btn btn--ghost reveal" href="tel:+998771200770">
+        <a class="btn btn--ghost reveal" data-goal="click_phone" href="tel:+998771200770">
           <!-- Иконка: телефонная трубка -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"
@@ -78,7 +78,7 @@
           <span class="btn__text">+998 77 120 07 70</span>
         </a>
 
-        <a class="btn btn--ghost reveal" href="https://t.me/Poryadchniymagazin"
+        <a class="btn btn--ghost reveal" data-goal="click_channel" href="https://t.me/Poryadchniymagazin"
            target="_blank" rel="noopener">
           <!-- Иконка: бумажный самолётик Telegram -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -89,7 +89,7 @@
         </a>
 
         <!-- Бот марафона -->
-        <a class="btn btn--ghost reveal" href="https://t.me/Poryadokyubot"
+        <a class="btn btn--ghost reveal" data-goal="click_marathon" href="https://t.me/Poryadokyubot"
            target="_blank" rel="noopener">
           <!-- Иконка: кубок -->
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,5 +110,7 @@
   <!-- ?v=номер: при каждом изменении JS/CSS увеличиваем его, чтобы браузер Instagram
        не брал старую версию файла из кэша -->
   <script src="js/main.js?v=4" defer></script>
+  <!-- Яндекс Метрика: посещения и нажатия на кнопки с data-goal -->
+  <script src="js/metrika.js?v=1" defer></script>
 </body>
 </html>
