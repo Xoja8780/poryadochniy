@@ -137,6 +137,15 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
+/* Золотая кнопка новогодней коллекции: стоит отдельно над списком ссылок */
+.btn--gold {
+  margin-bottom: 16px;         /* такой же отступ, как между остальными кнопками */
+  background: linear-gradient(180deg, #F3D27A, var(--color-gold));
+  color: #5E0A10;              /* тёмно-красный: на золоте читается лучше белого */
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(212, 165, 55, 0.4);
+}
+
 /* Черта на белых кнопках чуть мягче, чем текст */
 .btn--ghost .btn__text { border-left-color: rgba(165, 28, 36, 0.6); }
 

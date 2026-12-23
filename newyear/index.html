@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Новогодняя коллекция · Порядочный</title>
+  <meta name="description" content="Новогодняя коллекция магазина «Порядочный»: выберите товар и закажите в Telegram.">
+  <meta name="theme-color" content="#FAF4EE">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- ../ значит «на папку выше»: эта страница лежит в newyear/, а стили в корне сайта.
+       style.css общий с главной, newyear.css только для этой страницы -->
+  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/newyear.css?v=1">
+</head>
+<body>
+
+  <!-- ПЕРЕД ПУБЛИКАЦИЕЙ: найти в файле все квадратные скобки [ ] и заменить на реальные данные -->
+
+  <div class="page page--long">
+    <img class="decor decor--top" src="../images/decor-top.webp" alt="">
+    <img class="decor decor--bottom" src="../images/decor-bottom.webp" alt="">
+    <div class="snow" aria-hidden="true"></div>
+
+    <main class="content">
+      <!-- Логотип ведёт на главную -->
+      <a class="logo-link reveal" href="../">
+        <img class="logo" src="../images/logo.webp" alt="Порядочный, на главную" width="900" height="696">
+      </a>
+
+      <h1 class="title reveal">Новогодняя коллекция</h1>
+
+      <!-- Срок и скидка. Если скидки нет, вторую строку удалить -->
+      <div class="notice reveal">
+        <p><strong>Заказы принимаем до [дата]</strong></p>
+        <p>[Скидка или подарочный набор]</p>
+      </div>
+
+      <!-- КАТАЛОГ. Новый товар: скопировать <li class="card"> целиком и поменять данные.
+           Вместо блока с [фото] поставить картинку:
+           <img class="card__photo" src="../images/newyear/1.webp" alt="Название" width="600" height="600" loading="lazy">
+           Сообщение для Telegram newyear.js соберёт сам из названия товара -->
+      <ul class="catalog">
+        <!-- Товар 1 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 1]</div>
+          <h2 class="card__title">[Название 1]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+
+        <!-- Товар 2 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 2]</div>
+          <h2 class="card__title">[Название 2]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+
+        <!-- Товар 3 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 3]</div>
+          <h2 class="card__title">[Название 3]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+
+        <!-- Товар 4 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 4]</div>
+          <h2 class="card__title">[Название 4]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+
+        <!-- Товар 5 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 5]</div>
+          <h2 class="card__title">[Название 5]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+
+        <!-- Товар 6 -->
+        <li class="card reveal">
+          <div class="card__photo">[фото 6]</div>
+          <h2 class="card__title">[Название 6]</h2>
+          <p class="card__price">[цена] сум</p>
+          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+             target="_blank" rel="noopener">Заказать</a>
+        </li>
+      </ul>
+
+      <!-- Как получить заказ -->
+      <section class="pickup reveal">
+        <h2 class="pickup__title">Как получить</h2>
+        <p>Магазин в ТРЦ «Альфраганус», <span class="nowrap">ежедневно 10:00–20:00</span></p>
+        <p>[Условия доставки, если она есть]</p>
+      </section>
+
+      <nav class="links" aria-label="Ссылки">
+        <!-- data-taxi: main.js заменит ссылку в Instagram на Android, как на главной -->
+        <a class="btn btn--primary reveal" data-taxi
+           href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
+           target="_blank" rel="noopener">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                  fill="currentColor"/>
+          </svg>
+          <span class="btn__text">Показать на карте</span>
+        </a>
+
+        <a class="btn btn--ghost reveal" href="../">
+          <!-- Иконка: домик -->
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn__text">На главную</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../js/main.js?v=4" defer></script>
+  <script src="../js/newyear.js?v=1" defer></script>
+</body>
+</html>

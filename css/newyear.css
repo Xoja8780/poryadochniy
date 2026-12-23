@@ -1,0 +1,110 @@
+/* Стили только для страницы newyear/. Цвета и кнопки берём из style.css */
+
+/* ===== 1. СНЕГ НА ДЛИННОЙ СТРАНИЦЕ ===== */
+/* На главной снег привязан к странице и падает на высоту одного экрана.
+   Здесь страница длиннее, поэтому закрепляем снег на экране: он виден при любом скролле */
+.page--long .snow {
+  position: fixed;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ===== 2. ШАПКА ===== */
+.page--long .content {
+  padding-left: 16px;          /* поля уже, чем на главной: карточкам нужно место */
+  padding-right: 16px;
+}
+
+.logo-link {
+  display: block;
+  width: 56%;                  /* логотип меньше, чтобы товары были ближе к первому экрану */
+  margin: 0 auto 16px;
+}
+.logo-link .logo { width: 100%; }
+
+.title {
+  margin: 0 0 16px;
+  color: var(--color-red);
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.notice {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.9);
+}
+.notice p { margin: 0; }
+.notice strong { color: var(--color-red); }
+
+/* ===== 3. КАТАЛОГ ===== */
+.catalog {
+  display: grid;
+  /* minmax(0, 1fr): две равные колонки, длинное название их не растянет */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Подходит и для заглушки <div>, и для настоящей картинки <img> */
+.card__photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;             /* всегда квадрат, карточки ровные */
+  object-fit: cover;           /* фото заполняет квадрат без искажений */
+  border-radius: 16px;
+  background: #F3E7DB;
+  font-size: 0.9rem;
+}
+
+.card__title {
+  margin: 10px 4px 4px;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;     /* очень длинное слово перенесётся, а не вылезет */
+}
+
+.card__price {
+  margin: auto 4px 10px;       /* auto сверху прижимает цену и кнопку к низу карточки */
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.card__order {
+  display: grid;
+  place-items: center;
+  min-height: 48px;            /* удобно попасть пальцем */
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--color-red-light), var(--color-red-dark));
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s;
+}
+.card__order:active { transform: scale(0.97); }
+
+/* ===== 4. КАК ПОЛУЧИТЬ ===== */
+.pickup { margin-bottom: 24px; }
+.pickup p { margin: 0 0 4px; }
+.pickup__title {
+  margin: 0 0 8px;
+  color: var(--color-red);
+  font-size: 1.25rem;
+}
