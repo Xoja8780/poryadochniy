@@ -42,14 +42,15 @@
       <!-- КАТАЛОГ. Новый товар: скопировать <li class="card"> целиком и поменять данные.
            Вместо блока с [фото] поставить картинку:
            <img class="card__photo" src="../images/newyear/1.webp" alt="Название" width="600" height="600" loading="lazy">
-           Сообщение для Telegram newyear.js соберёт сам из названия товара -->
+           Сообщение для Telegram newyear.js соберёт сам из названия товара.
+           data-goal: имя цели в Метрике, у каждого товара своё (order_7, order_8...) -->
       <ul class="catalog">
         <!-- Товар 1 -->
         <li class="card reveal">
           <div class="card__photo">[фото 1]</div>
           <h2 class="card__title">[Название 1]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_1" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
 
@@ -58,7 +59,7 @@
           <div class="card__photo">[фото 2]</div>
           <h2 class="card__title">[Название 2]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_2" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
 
@@ -67,7 +68,7 @@
           <div class="card__photo">[фото 3]</div>
           <h2 class="card__title">[Название 3]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_3" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
 
@@ -76,7 +77,7 @@
           <div class="card__photo">[фото 4]</div>
           <h2 class="card__title">[Название 4]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_4" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
 
@@ -85,7 +86,7 @@
           <div class="card__photo">[фото 5]</div>
           <h2 class="card__title">[Название 5]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_5" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
 
@@ -94,7 +95,7 @@
           <div class="card__photo">[фото 6]</div>
           <h2 class="card__title">[Название 6]</h2>
           <p class="card__price">[цена] сум</p>
-          <a class="card__order" data-order href="https://t.me/poryadochniy_magazin"
+          <a class="card__order" data-order data-goal="order_6" href="https://t.me/poryadochniy_magazin"
              target="_blank" rel="noopener">Заказать</a>
         </li>
       </ul>
@@ -108,7 +109,7 @@
 
       <nav class="links" aria-label="Ссылки">
         <!-- data-taxi: main.js заменит ссылку в Instagram на Android, как на главной -->
-        <a class="btn btn--primary reveal" data-taxi
+        <a class="btn btn--primary reveal" data-taxi data-goal="click_map"
            href="https://3.redirect.appmetrica.yandex.com/route?end-lat=41.290918&end-lon=69.295499&ref=poryadochniy&appmetrica_tracking_id=1178268795219780156"
            target="_blank" rel="noopener">
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -132,5 +133,7 @@
 
   <script src="../js/main.js?v=4" defer></script>
   <script src="../js/newyear.js?v=1" defer></script>
+  <!-- Общий счётчик Яндекс Метрики. Цели берёт из атрибутов data-goal -->
+  <script src="../js/metrika.js?v=1" defer></script>
 </body>
 </html>
